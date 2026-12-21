@@ -20,7 +20,7 @@ To preview and edit the website locally:
 1. Clone the repository:
 
    ```bash
-   git clone git@github.com:macdonaldr93/adecadeunderkaraoke.git
+   git clone git@github.com:rymacs/adecadeunderkaraoke.git
    cd adecadeunderkaraoke
    ```
 
@@ -72,7 +72,7 @@ This project is open source and available under the [MIT License](LICENSE).
 
 ## Feedback and Issues
 
-For feedback or to report issues, please open an issue in the [GitHub repository](https://github.com/macdonaldr93/adecadeunderkaraoke/issues).
+For feedback or to report issues, please open an issue in the [GitHub repository](https://github.com/rymacs/adecadeunderkaraoke/issues).
 
 ## Acknowledgments
 
