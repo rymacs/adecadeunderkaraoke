@@ -3,6 +3,8 @@
 
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover">
 
   <!-- SEO -->
@@ -16,23 +18,27 @@
   <meta property="og:title" content="A Decade Under The Influence">
   <meta property="og:description"
     content="Sing until your lungs give out with A Decade Under The Influence, your live emo karaoke band.">
-  <meta property="og:image" content="img/logo.png">
+  <meta property="og:image" content="https://adecadeunderkaraoke.com/img/logo.png">
+  <meta property="og:image:width" content="1268">
+  <meta property="og:image:height" content="915">
+  <meta property="og:image:alt" content="A Decade Under The Influence logo">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:url" content="https://adecadeunderkaraoke.com">
   <meta name="theme-color" content="#b41c26">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96" />
-  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg" />
   <link rel="shortcut icon" href="/img/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png" />
-  <meta name="apple-mobile-web-app-title" content="Band" />
+  <meta name="apple-mobile-web-app-title" content="ADUTI" />
   <link rel="manifest" href="/img/site.webmanifest" />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Londrina+Solid&family=Permanent+Marker&family=Roboto:wght@500;700&display=swap"
     rel="stylesheet">
 
   <!-- CSS & JS -->
@@ -40,26 +46,20 @@
   <link href="css/main.css" rel="stylesheet">
   <script src="js/vendor.js" defer></script>
   <script src="js/main.js" defer></script>
-
-  <!-- Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6G0964V0Q4"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-6G0964V0Q4');
-  </script>
+  <script src="js/doodle.js" defer></script>
+  <script src="js/analytics.js" defer></script>
 </head>
 
 <body itemscope itemtype="https://schema.org/MusicGroup">
   <meta itemprop="url" content="https://adecadeunderkaraoke.com">
   <meta itemprop="logo" content="https://adecadeunderkaraoke.com/img/logo.png">
 
-  <canvas class="drawable" id="Doodle"></canvas>
+  <canvas class="drawable" id="Doodle" aria-hidden="true"></canvas>
 
-  <button class="drawable__action" id="DoodleToggle">
-    Turn on doodle mode
-  </button>
+  <!-- Easter egg: kept subtle on purpose. The music warning is for screen readers only. -->
+  <button class="doodle-button" id="DoodleToggle" type="button"><span id="DoodleToggleText">Turn on doodle mode</span>
+    <span class="visually-hidden" id="DoodleMusicHint">(plays music)</span></button>
+  <button class="doodle-button doodle-button--clear" id="DoodleClear" type="button" hidden>Clear doodles</button>
 
   <div class="page">
     <div class="page__content">
@@ -68,12 +68,13 @@
       <header class="profile" id="profile">
         <div class="profile__header">
           <picture class="logo">
-            <source type="image/webp" srcset="img/logo.webp">
+            <source type="image/webp" srcset="img/logo-600.webp">
             <img class="img" src="img/logo.png" width="300" height="216" alt="A Decade Under The Influence logo" />
           </picture>
           <h1 class="visually-hidden" itemprop="name">A Decade Under The Influence</h1>
         </div>
         <div class="profile__content" itemprop="description">
+          <p class="tagline section-title"><span>You sing.</span> <span>We're your band.</span></p>
           <p class="logo-tag">Live Emo & Pop Punk Karaoke Band<br />Ontario, Canada</p>
         </div>
       </header>
@@ -84,10 +85,9 @@
           <h2 class="visually-hidden">Current Setlist</h2>
           <div>
             <a class="links-list__item links-list__item--primary"
-              href="https://open.spotify.com/playlist/4wUiBUA5u7D3dPHVkRxdHP?si=PJo1Gz1gQseTQqVhyB6LJg&utm_source=aduti-homepage&utm_medium=referral"
-              itemprop="url">
+              href="https://open.spotify.com/playlist/4wUiBUA5u7D3dPHVkRxdHP?si=PJo1Gz1gQseTQqVhyB6LJg&utm_source=aduti-homepage&utm_medium=referral">
               <span class="links-list__link-text">Listen to our setlist</span>
-              <img class="links-list__link-icon" src="img/play-button.png" width="24" height="24" role="presentation" />
+              <img class="links-list__link-icon" src="img/play-button.png" width="24" height="24" alt="" />
             </a>
           </div>
         </section>
@@ -95,50 +95,37 @@
         <!-- Upcoming Show Section -->
         <section class="link-tree" id="upcoming">
           <h2 class="link-tree__header visually-hidden">Upcoming Shows</h2>
-          <nav aria-label="Upcoming show links">
-            <ul class="links-list">
-              <li itemscope itemtype="https://schema.org/Event">
-                <meta itemprop="name" content="A Decade Under The Influence: Live Band Emo Karaoke">
-                <meta itemprop="startDate" content="2025-12-05T18:30">
-                <meta itemprop="eventStatus" content="https://schema.org/EventScheduled">
-                <div itemprop="location" itemscope itemtype="https://schema.org/Place">
-                  <meta itemprop="name" content="Sneaky Dee's">
-                  <div itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
-                    <meta itemprop="streetAddress" content="431 College St">
-                    <meta itemprop="addressLocality" content="Toronto">
-                    <meta itemprop="addressRegion" content="Ontario">
-                    <meta itemprop="postalCode" content="M5T 1T2">
-                    <meta itemprop="addressCountry" content="Canada">
-                  </div>
-                </div>
-                <a class="links-list__item"
-                  href="https://www.ticketweb.ca/event/a-decade-under-the-influence-sneaky-dees-concert-venue-tickets/14634573?utm_source=aduti-homepage&utm_medium=referral&utm_campaign=upcoming-shows"
-                  itemprop="url" title="Get tickets">
-                  <span class="links-list__link-text">Dec 5: Sneaky Dee's, Toronto</span>
-                  <img class="links-list__link-icon" src="img/ticket.png" width="24" height="24" role="presentation" />
-                </a>
-              </li>
-            </ul>
-          </nav>
+          <div class="no-shows">
+            <p class="no-shows__title">No shows booked. Yet.</p>
+            <p class="no-shows__text">
+              <a class="text-link"
+                href="https://www.instagram.com/adecadeunderkaraoke?utm_source=website&utm_medium=social&utm_campaign=upcoming-shows">Follow us on Instagram</a>
+              to hear about the next one.
+            </p>
+          </div>
         </section>
 
-        <!-- Learn More Section -->
-        <section class="link-tree" id="connected">
-          <h2>Stay Connected</h2>
-          <nav aria-label="Learn more links">
-            <ul class="links-list">
-              <li>
-                <button class="links-list__item" data-micromodal-trigger="PastSetlists" aria-label="View past setlists">
-                  Past setlists
-                </button>
-              </li>
-              <li>
-                <a class="links-list__item"
-                  href="https://docs.google.com/forms/d/e/1FAIpQLSfZGp4LtSB2e3wjGdzW1RUxrg1-wUcI1BoxSg-SOiMf8NibmQ/viewform?usp=header&utm_source=aduti-homepage&utm_medium=referral">
-                  Song request</a>
-              </li>
-            </ul>
-          </nav>
+        <!-- Songs Section -->
+        <section class="link-tree" id="songs">
+          <h2 class="section-title">Sing with us</h2>
+          <ul class="links-list">
+            <li>
+              <a class="links-list__item"
+                href="https://docs.google.com/forms/d/e/1FAIpQLSfZGp4LtSB2e3wjGdzW1RUxrg1-wUcI1BoxSg-SOiMf8NibmQ/viewform?usp=header&utm_source=aduti-homepage&utm_medium=referral">
+                Song request</a>
+            </li>
+            <li>
+              <button class="links-list__item" data-micromodal-trigger="PastSetlists" aria-label="View past setlists">
+                Past setlists
+              </button>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Booking Section -->
+        <section class="link-tree" id="booking">
+          <h2 class="section-title">Host a show</h2>
+          <a class="links-list__item" href="mailto:hello@adecadeunderkaraoke.com?subject=Booking%20inquiry">Book us</a>
         </section>
       </main>
 
@@ -147,106 +134,124 @@
         <h2 class="visually-hidden">Social Media</h2>
         <nav aria-label="Social media links">
           <ul class="socials-list">
-            <li itemscope itemtype="https://schema.org/ContactPoint">
+            <li itemprop="contactPoint" itemscope itemtype="https://schema.org/ContactPoint">
               <meta itemprop="contactType" content="Booking">
               <meta itemprop="areaServed" content="North America">
               <meta itemprop="availableLanguage" content="English">
               <a class="socials-list__item" href="mailto:hello@adecadeunderkaraoke.com" itemprop="email">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"
-                  focusable="false">
-                  <path
-                    d="M29 4H3a3 3 0 0 0-3 3v18a3 3 0 0 0 3 3h26a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm-.72 2L16 14.77 3.72 6zM30 25a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.23l13.42 9.58a1 1 0 0 0 1.16 0L30 7.23z" />
+                <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">
+                  <rect x="2" y="6" width="28" height="20" rx="3" />
+                  <path d="M3 8l13 9 13-9" />
                 </svg>
                 <span class="visually-hidden">Email us</span>
               </a>
             </li>
-            <li itemscope itemtype="https://schema.org/SocialMediaPosting">
+            <li>
               <a class="socials-list__item"
                 href="https://www.instagram.com/adecadeunderkaraoke?utm_source=website&utm_medium=social&utm_campaign=social_links"
-                itemprop="url">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" width="32" height="32" aria-hidden="true"
-                  focusable="false">
-                  <path
-                    d="M 16 3 C 8.8324839 3 3 8.8324839 3 16 L 3 34 C 3 41.167516 8.8324839 47 16 47 L 34 47 C 41.167516 47 47 41.167516 47 34 L 47 16 C 47 8.8324839 41.167516 3 34 3 L 16 3 z M 16 5 L 34 5 C 40.086484 5 45 9.9135161 45 16 L 45 34 C 45 40.086484 40.086484 45 34 45 L 16 45 C 9.9135161 45 5 40.086484 5 34 L 5 16 C 5 9.9135161 9.9135161 5 16 5 z M 37 11 A 2 2 0 0 0 35 13 A 2 2 0 0 0 37 15 A 2 2 0 0 0 39 13 A 2 2 0 0 0 37 11 z M 25 14 C 18.936712 14 14 18.936712 14 25 C 14 31.063288 18.936712 36 25 36 C 31.063288 36 36 31.063288 36 25 C 36 18.936712 31.063288 14 25 14 z M 25 16 C 29.982407 16 34 20.017593 34 25 C 34 29.982407 29.982407 34 25 34 C 20.017593 34 16 29.982407 16 25 C 16 20.017593 20.017593 16 25 16 z" />
+                itemprop="sameAs">
+                <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">
+                  <rect x="3" y="3" width="26" height="26" rx="7" />
+                  <circle cx="16" cy="16" r="6" />
+                  <path d="M23 9h.01" />
                 </svg>
                 <span class="visually-hidden">Visit Instagram profile</span>
               </a>
             </li>
             <li>
               <a class="socials-list__item"
-                href="https://open.spotify.com/user/31gakaavyjuu3ucu7qee5ihpfalu?si=dd15f4f7036e4946?utm_source=website&utm_medium=social&utm_campaign=social_links">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" width="32" height="32" aria-hidden="true"
-                  focusable="false">
-                  <path
-                    d="M25.009,1.982C12.322,1.982,2,12.304,2,24.991S12.322,48,25.009,48s23.009-10.321,23.009-23.009S37.696,1.982,25.009,1.982z M34.748,35.333c-0.289,0.434-0.765,0.668-1.25,0.668c-0.286,0-0.575-0.081-0.831-0.252C30.194,34.1,26,33,22.5,33.001 c-3.714,0.002-6.498,0.914-6.526,0.923c-0.784,0.266-1.635-0.162-1.897-0.948s0.163-1.636,0.949-1.897 c0.132-0.044,3.279-1.075,7.474-1.077C26,30,30.868,30.944,34.332,33.253C35.022,33.713,35.208,34.644,34.748,35.333z M37.74,29.193 c-0.325,0.522-0.886,0.809-1.459,0.809c-0.31,0-0.624-0.083-0.906-0.26c-4.484-2.794-9.092-3.385-13.062-3.35 c-4.482,0.04-8.066,0.895-8.127,0.913c-0.907,0.258-1.861-0.272-2.12-1.183c-0.259-0.913,0.272-1.862,1.184-2.12 c0.277-0.079,3.854-0.959,8.751-1c4.465-0.037,10.029,0.61,15.191,3.826C37.995,27.328,38.242,28.388,37.74,29.193z M40.725,22.013 C40.352,22.647,39.684,23,38.998,23c-0.344,0-0.692-0.089-1.011-0.275c-5.226-3.068-11.58-3.719-15.99-3.725 c-0.021,0-0.042,0-0.063,0c-5.333,0-9.44,0.938-9.481,0.948c-1.078,0.247-2.151-0.419-2.401-1.495 c-0.25-1.075,0.417-2.149,1.492-2.4C11.729,16.01,16.117,15,21.934,15c0.023,0,0.046,0,0.069,0 c4.905,0.007,12.011,0.753,18.01,4.275C40.965,19.835,41.284,21.061,40.725,22.013z" />
+                href="https://open.spotify.com/user/31gakaavyjuu3ucu7qee5ihpfalu?si=dd15f4f7036e4946&utm_source=website&utm_medium=social&utm_campaign=social_links"
+                itemprop="sameAs">
+                <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">
+                  <circle cx="16" cy="16" r="13" />
+                  <path d="M9 12c5-1.5 10-1 14.5 1.5M10 16.5c4-1 8-.7 11.5 1.3M11 20.8c3-.7 6-.4 8.8 1.1" />
                 </svg>
                 <span class="visually-hidden">Visit Spotify profile</span>
               </a>
             </li>
           </ul>
         </nav>
+        <button class="cookie-settings text-link" id="CookieSettings" type="button">Cookie settings</button>
       </footer>
 
     </div>
   </div>
 
+  <!-- Cookie notice: js/analytics.js shows it and loads Google Analytics only after "Accept" -->
+  <section class="cookie-notice" id="CookieNotice" aria-label="Cookies" tabindex="-1" hidden>
+    <p class="cookie-notice__text">
+      Can we use <a class="text-link" href="https://policies.google.com/technologies/partner-sites">Google Analytics cookies</a>?
+    </p>
+    <div class="cookie-notice__actions">
+      <button class="small-button" id="CookieDecline" type="button">Decline</button>
+      <button class="small-button" id="CookieAccept" type="button">Accept</button>
+    </div>
+  </section>
+
   <!-- Modals -->
   <div class="modal micromodal-slide" id="PastSetlists" aria-hidden="true">
     <div class="modal__overlay" tabindex="-1" data-micromodal-close>
-      <div class="modal__container" role="dialog" aria-modal="true" aria-labelledby="PastSetlistsTitle"
-        aria-describedby="PastSetlistsContent">
-        <header class="modal__header">
-          <h2 class="modal__title" id="PastSetlistsTitle">
+      <div class="modal__container" role="dialog" aria-modal="true" aria-labelledby="PastSetlistsTitle">
+        <div class="modal__header">
+          <h2 class="modal__title section-title" id="PastSetlistsTitle">
             Past Setlists
           </h2>
           <button class="modal__close" aria-label="Close modal" data-micromodal-close></button>
-        </header>
-        <main class="modal__content" id="PastSetlistsContent">
-          <nav aria-label="Past setlists links">
-            <ul class="links-list">
-              <li>
-                <a class="links-list__item"
-                  href="https://open.spotify.com/playlist/37idA4Jbjmnmr0kQbFgK4m?si=f53dc74e55f348a1&utm_source=aduti-homepage&utm_medium=referral">
-                  <span class="links-list__link-text">Apr 25: Club Absinthe, Hamilton</span>
-                  <img class="links-list__link-icon" src="img/play-button.png" width="24" height="24"
-                    role="presentation" />
-                </a>
-              </li>
-              <li>
-                <a class="links-list__item"
-                  href="https://open.spotify.com/playlist/2O97A5bzh0vyi7qDiGQs4O?si=822a12a5da394cf3&utm_source=aduti-homepage&utm_medium=referral">
-                  <span class="links-list__link-text">Apr 12, 2025: Sonic Hall, Guelph</span>
-                  <img class="links-list__link-icon" src="img/play-button.png" width="24" height="24"
-                    role="presentation" />
-                </a>
-              </li>
-              <li>
-                <a class="links-list__item"
-                  href="https://open.spotify.com/playlist/0lvb7JlrxMvqRIGLJEJR6P?si=0765ba49060b42d0&utm_source=aduti-homepage&utm_medium=referral">
-                  <span class="links-list__link-text">Mar 28, 2025: Warehouse, St. Catherines</span>
-                  <img class="links-list__link-icon" src="img/play-button.png" width="24" height="24"
-                    role="presentation" />
-                </a>
-              </li>
-              <li>
-                <a class="links-list__item"
-                  href="https://open.spotify.com/playlist/6aNCsKFLJGc7ByNxc5ISQD?si=7563ecb1268747fc&utm_source=aduti-homepage&utm_medium=referral">
-                  <span class="links-list__link-text">Sept 13, 2024: Sneaky Dee's, Toronto</span>
-                  <img class="links-list__link-icon" src="img/play-button.png" width="24" height="24"
-                    role="presentation" />
-                </a>
-              </li>
-              <li>
-                <a class="links-list__item"
-                  href="https://open.spotify.com/playlist/55pNXYACmGT3gVQt5lkUjC?si=01382f4d06494a55&utm_source=aduti-homepage&utm_medium=referral">
-                  <span class="links-list__link-text">Mar 22, 2024: Sneaky Dee's, Toronto</span>
-                  <img class="links-list__link-icon" src="img/play-button.png" width="24" height="24"
-                    role="presentation" />
-                </a>
-              </li>
-            </ul>
-          </nav>
-        </main>
+        </div>
+        <div class="modal__content">
+          <ul class="links-list">
+            <li>
+              <a class="links-list__item"
+                href="https://open.spotify.com/playlist/37idA4Jbjmnmr0kQbFgK4m?si=f53dc74e55f348a1&utm_source=aduti-homepage&utm_medium=referral">
+                <span class="links-list__link-text">
+                  Club Absinthe
+                  <span class="links-list__link-detail">Hamilton, Apr 25, 2025</span>
+                </span>
+                <img class="links-list__link-icon" src="img/play-button.png" width="24" height="24" alt="" />
+              </a>
+            </li>
+            <li>
+              <a class="links-list__item"
+                href="https://open.spotify.com/playlist/2O97A5bzh0vyi7qDiGQs4O?si=822a12a5da394cf3&utm_source=aduti-homepage&utm_medium=referral">
+                <span class="links-list__link-text">
+                  Sonic Hall
+                  <span class="links-list__link-detail">Guelph, Apr 12, 2025</span>
+                </span>
+                <img class="links-list__link-icon" src="img/play-button.png" width="24" height="24" alt="" />
+              </a>
+            </li>
+            <li>
+              <a class="links-list__item"
+                href="https://open.spotify.com/playlist/0lvb7JlrxMvqRIGLJEJR6P?si=0765ba49060b42d0&utm_source=aduti-homepage&utm_medium=referral">
+                <span class="links-list__link-text">
+                  Warehouse
+                  <span class="links-list__link-detail">St. Catharines, Mar 28, 2025</span>
+                </span>
+                <img class="links-list__link-icon" src="img/play-button.png" width="24" height="24" alt="" />
+              </a>
+            </li>
+            <li>
+              <a class="links-list__item"
+                href="https://open.spotify.com/playlist/6aNCsKFLJGc7ByNxc5ISQD?si=7563ecb1268747fc&utm_source=aduti-homepage&utm_medium=referral">
+                <span class="links-list__link-text">
+                  Sneaky Dee's
+                  <span class="links-list__link-detail">Toronto, Sep 13, 2024</span>
+                </span>
+                <img class="links-list__link-icon" src="img/play-button.png" width="24" height="24" alt="" />
+              </a>
+            </li>
+            <li>
+              <a class="links-list__item"
+                href="https://open.spotify.com/playlist/55pNXYACmGT3gVQt5lkUjC?si=01382f4d06494a55&utm_source=aduti-homepage&utm_medium=referral">
+                <span class="links-list__link-text">
+                  Sneaky Dee's
+                  <span class="links-list__link-detail">Toronto, Mar 22, 2024</span>
+                </span>
+                <img class="links-list__link-icon" src="img/play-button.png" width="24" height="24" alt="" />
+              </a>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
