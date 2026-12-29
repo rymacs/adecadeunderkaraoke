@@ -388,6 +388,8 @@ button:focus-visible {
   background-color: var(--c-paper);
   border: var(--border-width) solid var(--c-outline);
   border-radius: 50%;
+  /* Half the circle, plus 1px across the opening to hide the ticket's outline */
+  clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%, 50% calc(100% - var(--border-width)), calc(50% - 1px) calc(100% - var(--border-width)), calc(50% - 1px) var(--border-width), 50% var(--border-width));
   content: "";
   height: var(--notch-size);
   margin-top: calc(var(--notch-size) / -2);
@@ -397,13 +399,12 @@ button:focus-visible {
 }
 
 .no-shows::before {
-  clip-path: inset(0 0 0 50%);
   left: var(--notch-offset);
 }
 
 .no-shows::after {
-  clip-path: inset(0 50% 0 0);
   right: var(--notch-offset);
+  transform: scaleX(-1);
 }
 
 .no-shows__title {
