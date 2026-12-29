@@ -1,4 +1,6 @@
-// https://micromodal.vercel.app/
+// MicroModal v0.4.10 | MIT License | https://micromodal.vercel.app/
+// Local changes: removed the touchstart listeners and the parentNode close check,
+// so touching or clicking the dialog's own padding no longer closes it.
 !(function (e, t) {
   'object' == typeof exports && 'undefined' != typeof module
     ? (module.exports = t())
@@ -216,24 +218,21 @@
             {
               key: 'addEventListeners',
               value: function () {
-                this.modal.addEventListener('touchstart', this.onClick),
-                  this.modal.addEventListener('click', this.onClick),
+                this.modal.addEventListener('click', this.onClick),
                   document.addEventListener('keydown', this.onKeydown);
               },
             },
             {
               key: 'removeEventListeners',
               value: function () {
-                this.modal.removeEventListener('touchstart', this.onClick),
-                  this.modal.removeEventListener('click', this.onClick),
+                this.modal.removeEventListener('click', this.onClick),
                   document.removeEventListener('keydown', this.onKeydown);
               },
             },
             {
               key: 'onClick',
               value: function (e) {
-                (e.target.hasAttribute(this.config.closeTrigger) ||
-                  e.target.parentNode.hasAttribute(this.config.closeTrigger)) &&
+                e.target.hasAttribute(this.config.closeTrigger) &&
                   (e.preventDefault(), e.stopPropagation(), this.closeModal(e));
               },
             },

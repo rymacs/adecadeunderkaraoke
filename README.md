@@ -6,7 +6,6 @@ This is a simple website built with plain HTML, CSS, and JavaScript, deployed us
 
 - **Static Site**: Built using plain HTML, CSS, and JavaScript.
 - **Responsive Design**: Designed to look good on all screen sizes.
-- **CSS with Autoprefixer**: CSS is processed through [Autoprefixer](https://autoprefixer.github.io/) to ensure cross-browser compatibility before merging.
 - **GitHub Pages**: Hosted and deployed automatically via GitHub Pages.
 
 ## Deployment
@@ -31,19 +30,48 @@ To preview and edit the website locally:
    serve .
    ```
 
-3. Open the local development server in your browser (usually `http://localhost:3000` by default).
+3. Open the local development server in your browser (usually `http://localhost:8080` by default).
 
-### CSS Workflow
+### CSS Conventions
 
-1. After editing the CSS, run it through [Autoprefixer](https://autoprefixer.github.io/) before committing:
+- Colours, type sizes, spacing and shadows are variables at the top of `css/main.css`. Use them instead of new values.
+- Permanent Marker is for the tagline only, Londrina Solid is for headings only, and everything else is Roboto.
+- Use `rem` for type, spacing and anything that holds text, `em` for breakpoints, and `px` for outlines, shadows, icons and the page's side margins.
 
-   - Copy and paste your CSS into the Autoprefixer tool.
-   - Adjust settings if needed (default settings usually suffice).
-   - Replace your local CSS with the output from Autoprefixer.
+### Adding a Show
 
-2. Test your changes locally to ensure everything looks and works as expected.
+In `index.html`, replace the whole `<div class="no-shows">` block with this list, updating every value. Include the UTC offset in `startDate` (Toronto is `-05:00` in winter, `-04:00` in summer).
+
+```html
+<ul class="links-list">
+  <li itemprop="event" itemscope itemtype="https://schema.org/MusicEvent">
+    <meta itemprop="name" content="A Decade Under The Influence: Live Band Emo Karaoke">
+    <meta itemprop="startDate" content="YYYY-MM-DDT18:30-05:00">
+    <meta itemprop="eventStatus" content="https://schema.org/EventScheduled">
+    <div itemprop="performer" itemscope itemtype="https://schema.org/MusicGroup">
+      <meta itemprop="name" content="A Decade Under The Influence">
+    </div>
+    <div itemprop="location" itemscope itemtype="https://schema.org/Place">
+      <meta itemprop="name" content="VENUE">
+      <div itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
+        <meta itemprop="streetAddress" content="STREET">
+        <meta itemprop="addressLocality" content="CITY">
+        <meta itemprop="addressRegion" content="Ontario">
+        <meta itemprop="postalCode" content="POSTAL CODE">
+        <meta itemprop="addressCountry" content="Canada">
+      </div>
+    </div>
+    <a class="links-list__item" href="TICKET URL" itemprop="url">
+      <span class="links-list__link-text">DATE: VENUE, CITY</span>
+      <img class="links-list__link-icon" src="img/ticket.png" width="24" height="24" alt="" />
+    </a>
+  </li>
+</ul>
+```
 
 ### Deployment Notes
+
+- Only `index.html`, `css/`, `img/`, `js/` and `music/` are published. Add any new top-level file or folder to `.github/workflows/static.yml`.
 
 - Ensure your changes are pushed to the `main` branch.
 - GitHub Pages will automatically deploy the updated site.
@@ -68,7 +96,9 @@ If you wish to contribute:
 
 ## License
 
-This project is open source and available under the [MIT License](LICENSE).
+Copyright © Ryan Macdonald. All rights reserved. The code, artwork and content in this repository may not be copied, modified, distributed or reused without written permission.
+
+Third-party libraries (normalize.css and MicroModal) remain under their own MIT licenses.
 
 ## Feedback and Issues
 
@@ -76,5 +106,4 @@ For feedback or to report issues, please open an issue in the [GitHub repository
 
 ## Acknowledgments
 
-- CSS Autoprefixer: [https://autoprefixer.github.io/](https://autoprefixer.github.io/)
 - Hosted with ❤️ on [GitHub Pages](https://pages.github.com/).
