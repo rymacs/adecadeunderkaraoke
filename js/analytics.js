@@ -56,14 +56,18 @@
     });
   }
 
-  function choose(choice) {
-    saveChoice(choice);
+  function applyChoice(choice) {
     if (choice === 'granted') {
       enableAnalytics();
     } else {
       disableAnalytics();
     }
-    notice.hidden = true;
+    notice.hidden = choice === 'granted' || choice === 'denied';
+  }
+
+  function choose(choice) {
+    saveChoice(choice);
+    applyChoice(choice);
     settingsBtn.focus({ preventScroll: true });
   }
 
@@ -74,10 +78,16 @@
     notice.focus();
   });
 
-  const choice = readChoice();
-  if (choice === 'granted') {
-    enableAnalytics();
-  } else if (choice !== 'denied') {
-    notice.hidden = false;
-  }
+  // Fires when the choice changes in another tab; the key is null if storage was cleared
+  window.addEventListener('storage', event => {
+    if (event.key === STORAGE_KEY || event.key === null) {
+      applyChoice(readChoice());
+    }
+  });
+
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--notice-height', `${notice.offsetHeight}px`);
+  }).observe(notice);
+
+  applyChoice(readChoice());
 })();

@@ -30,7 +30,7 @@ To preview and edit the website locally:
    serve .
    ```
 
-3. Open the local development server in your browser (usually `http://localhost:3000` by default).
+3. Open the local development server in your browser (usually `http://localhost:8080` by default).
 
 ### CSS Conventions
 

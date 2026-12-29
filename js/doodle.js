@@ -47,6 +47,12 @@
     ctx.stroke();
   }
 
+  function drawDot(point) {
+    ctx.beginPath();
+    ctx.arc(point.x, point.y, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
   function resizeCanvas() {
     const { width, height } = canvas.getBoundingClientRect();
     const scale = window.devicePixelRatio || 1;
@@ -61,9 +67,13 @@
     canvas.height = bitmapHeight;
     ctx.scale(scale, scale);
     ctx.strokeStyle = 'rgba(0, 0, 0, 0.3)';
+    ctx.fillStyle = ctx.strokeStyle;
     ctx.lineWidth = 3;
 
     strokes.forEach(points => {
+      if (points.length === 1) {
+        drawDot(points[0]);
+      }
       for (let i = 1; i < points.length; i++) {
         drawSegment(points[i - 1], points[i]);
       }
@@ -94,6 +104,10 @@
   function stopDrawing(event) {
     if (event.pointerId === activePointer) {
       activePointer = null;
+      const points = strokes[strokes.length - 1];
+      if (points.length === 1) {
+        drawDot(points[0]);
+      }
     }
   }
   canvas.addEventListener('pointerup', stopDrawing);
