@@ -8,13 +8,16 @@ It's plain HTML, CSS and JavaScript with no build step, hosted on GitHub Pages.
 
 In `index.html`, replace the whole `<div class="no-shows">` block with this list and fill in the values in capitals. For more than one show, repeat the `<li>`, soonest first.
 
-`startDate` needs the UTC offset. In Toronto that's `-05:00` in winter and `-04:00` in summer.
+`startDate` and `endDate` need the UTC offset. In Toronto that's `-05:00` in winter and `-04:00` in summer. `PRICE` is just the number, such as `18.50`.
 
 ```html
 <ul class="links-list">
   <li itemprop="event" itemscope itemtype="https://schema.org/MusicEvent">
     <meta itemprop="name" content="A Decade Under The Influence: Live Band Emo Karaoke">
     <meta itemprop="startDate" content="YYYY-MM-DDT18:30-05:00">
+    <meta itemprop="endDate" content="YYYY-MM-DDT22:00-05:00">
+    <meta itemprop="description" content="Sing emo and pop punk favourites with a live band behind you.">
+    <meta itemprop="image" content="https://adecadeunderkaraoke.com/img/logo.png">
     <meta itemprop="eventStatus" content="https://schema.org/EventScheduled">
     <div itemprop="performer" itemscope itemtype="https://schema.org/MusicGroup">
       <meta itemprop="name" content="A Decade Under The Influence">
@@ -28,6 +31,12 @@ In `index.html`, replace the whole `<div class="no-shows">` block with this list
         <meta itemprop="postalCode" content="POSTAL CODE">
         <meta itemprop="addressCountry" content="Canada">
       </div>
+    </div>
+    <div itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+      <link itemprop="url" href="TICKET URL">
+      <meta itemprop="price" content="PRICE">
+      <meta itemprop="priceCurrency" content="CAD">
+      <meta itemprop="availability" content="https://schema.org/InStock">
     </div>
     <a class="links-list__item" href="TICKET URL" itemprop="url">
       <span class="links-list__link-text">DATE: VENUE, CITY</span>
